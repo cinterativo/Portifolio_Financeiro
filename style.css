@@ -1,0 +1,267 @@
+
+/* https://graphemica.com/%F0%9F%94%8D     SYMBOLS u+2315 🕴 U+1F574 • U+1F576 🕶 */
+/***/
+:root{touch-action: pan-x pan-y;} 
+  
+html {
+  font-family: sans-serif;   
+  border: none;
+  margin: none;
+  padding: none;
+  width: max-content;   
+  margin: auto auto;
+}
+
+body{ 
+  max-height: calc(100vh - 60px);  
+  max-width: calc(100vw - 60px);  
+  margin:  12px;   
+  padding: 12px;   
+  background-image: linear-gradient(to right, MidnightBlue, darkslateblue, MidnightBlue);    
+  border-top: solid 4px pink;
+  border-bottom: solid 4px pink;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: space-between;   
+  overflow: hidden;
+  
+}
+
+header{   
+  border-radius: 8px;
+  background-image: linear-gradient(dimgray, darkgray, dimgray);
+}
+
+header > h1{ 
+  font-size:large;
+  font-weight: bolder; 
+  letter-spacing: 12px;  
+  color: darkblue;
+  text-align: center;
+}
+
+main{
+  padding:20px 16px; 
+  border-radius: 8px;
+  padding-bottom: 16px;
+  background-image: linear-gradient(to left, gainsboro , silver, gainsboro);
+  display: flex;
+  flex-direction: column; 
+  gap: 32px; 
+  overflow: hidden; 
+}
+
+main > form{
+  padding: 12px;
+  border-radius: 8px;     
+  box-shadow: 2px 2px 2px 2px;
+}
+
+main > form > div{
+  color: aquamarine; 
+  background-color: dimgray;  
+  border-radius: 8px;
+  box-shadow: 0 8px 6px -6px black;
+  font-size: 110%;
+  padding: 3px;
+  margin:0 auto;
+  letter-spacing: 4px;
+  font-weight: bolder;
+  display: flex;  
+  justify-content: space-around;
+}
+
+main > form > div:first-child > select{font-weight: bolder;} 
+
+form > fieldset{
+  height: max-content;
+  line-height: 28px;
+  color: tomato;
+  margin: 16px 0;
+  display: grid; 
+  grid-template-columns: max-content 1fr; 
+  column-gap: 12px; 
+  row-gap: 16px;  
+}
+
+form > fieldset > legend{
+  font-weight: bolder;
+  margin: 0 auto;
+  color: navy;
+}
+
+form > fieldset > div{display: flex;}
+
+form > fieldset > div[id="dialogOption"] {
+  display: grid;
+  grid-template-columns: auto max-content max-content;
+  column-gap: 24px;
+}
+
+fieldset > div:nth-last-child(-n+2){
+  vertical-align: middle;
+  grid-template-columns: max-content max-content;
+  justify-content: space-around;
+  margin-top: 24px;  
+}
+
+form > fieldset > div[class="hidden"]{display: none;}
+
+form > fieldset > label{width: max-content;}
+
+form > fieldset > select[class="hidden"]{display: none;}
+
+form > fieldset > select option[class="hidden"]{display: none;}
+
+form > fieldset > select:disabled, input:disabled{
+  cursor:not-allowed;  
+  background-image: linear-gradient(lavender, darkgray, lavender);  
+}
+
+input[type=text]:invalid{color: magenta;}
+
+select, input[type="text"], input[type="date"]{
+  letter-spacing: 2px;
+  border: none;  
+  border-radius: 4px;
+  font-size: 16px;  
+}
+
+select > optgroup[class="hidden"]{display: none;}
+
+select > option:last-child[value="undefined"]{display: none;}
+
+input[type=button]{
+  height: fit-content;
+  font-size: large;
+  font-weight: bolder;
+  letter-spacing: 3px;
+  padding: 1px;  
+  color: white;
+  border-radius: 6px;
+  box-shadow: inset 0 0 4px white;
+}
+
+input[type=button].hidden{display: none;}
+
+input[type=button]:active{opacity: 0;}
+
+input[type=button][class="cancel"]{background-color: mediumpurple;}
+
+input[type=button][class="save"]{background-color: midnightblue;}
+
+input[type="button"][id="printMessage"]{background-color: black;}
+
+input[type="button"][id="printTable"]{background-color: black;}
+
+input[type=button][id="delete"]{background-color: magenta;}
+
+main > div[id="message"] {  
+  height: max-content;
+  padding: 8px 12px;   
+  border-radius: 8px;
+  box-shadow: 2px 2px 2px 2px;
+  display: grid;
+  grid-template-columns: max-content auto;
+  column-gap: 16px;
+}
+
+div[id="message"] > div[id='messageArea']{
+  font-size: bolder; 
+  padding:0 5px;
+  border-radius: 5px;
+  background-color: black;
+  color: thistle;  
+  text-align: center;
+  align-content: center;
+}
+
+div[id="tableContainer"]{
+  padding: 0 12px;
+  border-radius: 8px;
+  box-shadow: 2px 2px 2px 2px;
+  overflow-y: auto; 
+  overflow-x: auto; 
+}
+
+main > table{
+  border-collapse: collapse; 
+  overflow: hidden;
+  table-layout: fixed;
+}
+
+thead, tfoot{
+  top: 0 !important; 
+  font-size: large;
+  font-weight: bolder;
+  letter-spacing: 2px;
+  line-height: 28px;  
+  background-color: lightSteelBlue;
+  position: sticky;
+  z-index: 1;
+} 
+
+thead, tbody, tfoot{box-shadow: 2px 2px 2px 2px;}
+
+table > thead > tr > th{font-weight: bold;}
+
+table > thead > tr:first-child > th{box-shadow:3px 3px 3px;}
+
+table > thead > tr:first-child > th[colspan="6"] div{
+  padding: 0 3px;
+  display: flex;
+  justify-content: space-between;
+}
+
+table > thead select[id="selectReport"]{
+  font-size: large; 
+  font-weight: bold;
+} 
+
+tr > th:nth-child(-n+2){display: none;}  
+
+tr > td:nth-child(-n+2){display: none;} 
+
+tr > th:nth-child(n+7){text-align: right;}
+
+tr > td:nth-child(n+7){text-align: right;}
+
+table > thead > tr:last-child{display: none;}
+
+table[class="deleteRows"] > thead > tr > th div[class="deleteRows"]{background-color: magenta;}
+
+table[class="filterRows"] > thead > tr > th div[class="filterRows"]{background-color: darksalmon;}
+
+table > tbody > tr[class=deleteRows] > td{background-color: magenta;}
+
+table > tbody > tr[class=filterRows] > td{background-color: darksalmon;}
+
+table > tbody{border: 3px solid;}
+
+table > tbody > tr > td{
+  background-color: lightBlue;
+  padding: 4px;
+  box-shadow: 0 1px;
+}
+
+table > tbody > tr:last-child td{border-bottom: 1px solid;}
+
+@media (orientation: landscape) {
+  form action[id="accountForm"]{display: none;}
+  div[id="message"]{display: none;}    
+}
+
+@media print{   
+  body, html {
+      size: A4;
+      height: unset !important;
+      min-height: unset !important;
+  } 
+  main{padding: 0px;} 
+  @page {  
+      @bottom-right {content:"Página " counter(page) "/" counter(pages);}
+  }
+} 
+

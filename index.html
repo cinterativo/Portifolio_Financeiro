@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./style.css">
+  <title>CasaGrande Andaimes</title>
+</head>
+
+<body>
+    <header> <h1>Contabilidade</h1> </header>
+    
+    <main> 
+        <form action="" id="accountForm"> 
+            <div id="menu">                       
+                <select title="Entradas" id="selectRevenue" class="cashIn"> 
+                    <option value="" selected disabled>Entradas  &#8657;</option>   
+
+                    <optgroup label="Investimento">
+                        <option class="investiment" value="Resgate">Resgate Financ.</option>
+                    </optgroup>  
+
+                    <optgroup label="Receitas">
+                        <option class="salary addNewOption" value="Recebimento">Salário</option>
+                        <option class="services addNewOption" value="Recebimento">Servíço</option>
+                        <option class="revenue addNewOption" value="Recebido">Outras Receitas</option>  
+                    </optgroup>
+                </select>  
+                
+                <select title="Saídas" id="selectExpense" class="cashOut">
+                    <option value="" selected disabled>Saídas &#8659;</option>   
+
+                    <optgroup label="Investimento">
+                        <option class="investiment addNewOption" value="Aplicação">Aplicação financ.</option>
+                    </optgroup> 
+
+                    <optgroup label="Despesas">                            
+                        <option class="expense addNewOption" value="Pagto">Despesa</option>
+                    </optgroup>                   
+                </select>                                    
+            </div>   
+            
+            <fieldset id="mainSection">                 
+                <label for="date">Data.:</label>
+                <input type="date" id="date" name="time" required disabled>                          
+
+                <label for="account">Conta.:</label>
+                <select id="account" required disabled>
+                    <option value="" selected disabled>Selecionar</option>
+                    <optgroup class="investiment" label="Investimentos:"> </optgroup>
+                    <optgroup class="salary" label="Salário:"> </optgroup> 
+                    <optgroup class="services" label="Servíço:"> </optgroup>                     
+                    <optgroup class="revenue" label="Outras Receitas:"> </optgroup>                                          
+                    <optgroup class="expense" label="Despesas:">
+                        <option value="">Aluguel</option>
+                        <option value="">Combustível</option>
+                        <option value="">Contabilidade</option>
+                        <option value="">Energia Elétrica</option>
+                        <option value="">Gastos Pessoais</option>
+                        <option value="">Impostos e Taxas</option>
+                        <option value="">Manutenção Carro</option>
+                        <option value="">Serviços de comunicação</option>
+                        <option value="">Tarifas bancárias</option>
+                    </optgroup> 
+                        <option class="" value="">Cadastrar Conta: &#9998;</option>
+                </select>         
+
+                <div id="dialogOption" class="hidden"> 
+                    <input type="text" id="newOption" placeholder="Cadastro" minlength="10" maxlength="30"
+                    pattern="^[\w\wÀ-ú]*([\s\w\wÀ-ú]*)$" title="Texto no máximo 30 caracteres" >
+                    <input type="button" id="cancelNewAccount" class="cancel" value="&#128465;"> 
+                    <input type="button" id="addNewAccount" class="save" value="&#128427;" disabled >
+                </div>
+
+                <label for="description">Descrição.:</label>
+                <input type="text" id="description" pattern="^[\w\wÀ-ú]*([\s\w\wÀ-ú]*)$"
+                placeholder="Descrição" minlength="10" maxlength="30" value="" required disabled>                
+
+                <label for="currency">Valor.:</label>                
+                <input type="text" id="currency" pattern="(^[1-9](\.?\d{0,3}){0,2})(,?\d{0,2})$"
+                placeholder="0,00" inputmode="numeric" value="" required disabled> 
+                
+                <div class="delete"> 
+                    <input type="button" id="delete" class="" value="Excluir &#9249;" disabled> 
+                </div>
+
+                <div class="buttons">
+                    <input type="button" id="cancelInput" class="cancel" value="Cancelar &#128465;">
+                    <input type="button" id="confirmInput" class="save" value="Salvar &#128427;" disabled>                    
+                </div>              
+            </fieldset> 
+        </form>    
+
+        <div id="message">           
+            <input type="button" id="printMessage" class="" value="&#128438;" disabled>
+            <div id="messageArea"></div>
+        </div>
+
+        <div id="tableContainer">
+            <table id="accountTable" class="">            
+                <thead> 
+                    <tr>                                      
+                        <th></th> <th></th>
+                        <th colspan="6">
+                            <div>
+                                <input type="button" id="printTable" class="tableContainer" value="&#128438;">
+                                <div id="deleteRows" class="">Excluir &#8659;</div>
+                                <div id="filterRows">Filtro &#128269;</div>
+                                <select name="" id="selectReport" class="" title="Relatórios">
+                                    <option value="" disabled selected>Relatório &#10162;</option>
+                                    <optgroup label="Período:" class="report"> </optgroup>
+                                </select> 
+                            </div>                                                                            
+                        </th>               
+                    </tr>
+                    <tr>
+                        <th>Time</th>
+                        <th>Ind</th>
+                        <th>Data</th>
+                        <th>Origem</th>
+                        <th>Conta</th>
+                        <th>Descrição</th>
+                        <th>Entrada</th>
+                        <th>Saída</th>
+                    </tr>  
+                    <tr>
+                        <th>time</th>
+                        <th>Ind</th>
+                        <th>date</th>
+                        <th>origin</th>
+                        <th>account</th>
+                        <th>description</th>
+                        <th>cashIn</th>
+                        <th>cashOut</th>
+                    </tr>   
+                </thead>
+                <tbody>                     
+                    <!-- <tr><td>202506</td><td>01/06/2025</td><td>Outras Receitas</td><td>Manutenção Victor</td><td>Recebido-</td><td>6.000,00</td><td>0,00</td></tr>
+                    <tr><td>202506</td><td>01/06/2025</td><td>Receitas</td><td>Locação De os</td><td>Recebido-</td><td>5.240,00</td><td>0,00</td></tr>
+                    <tr><td>202505</td><td>01/05/2025</td><td>Outras Receitas</td><td>Transporte Victor</td><td>Recebido-</td><td>3.000,00</td><td>0,00</td></tr>
+                    <tr><td>202505</td><td>01/05/2025</td><td>Despesas</td><td>Aluguel</td><td>Pagto-</td><td>0,00</td><td>1.000,00</td></tr>
+                    <tr><td>202504</td><td>01/04/2025</td><td>Compra</td><td>Betoneira</td><td>Pagto-</td><td>0,00</td><td>3.500,00</td></tr>
+                    <tr><td>202504</td><td>01/04/2025</td><td>Despesas</td><td>Décimo terceiro Salário</td><td>Rívina</td><td>0,00</td><td>110,00</td></tr>
+                    <tr><td>202501</td><td>01/01/2025</td><td>Despesas</td><td>Décimo terceiro Salário</td><td>Victor</td><td>0,00</td><td>110,00</td></tr>
+                    <tr><td>202502</td><td>01/02/2025</td><td>Despesas</td><td>Extras</td><td>Pagto-</td><td>0,00</td><td>395,00</td></tr>
+                    <tr><td>202507</td><td>01/07/2025</td><td>Despesas</td><td>Lanche</td><td>Pagto-</td><td>0,00</td><td>270,00</td></tr>
+                    <tr><td>202412</td><td>01/12/2024</td><td>Despesas</td><td>Manutenção de os</td><td>Compactador</td><td>0,00</td><td>600,00</td></tr>
+                    <tr><td>202409</td><td>01/09/2024</td><td>Despesas</td><td>Manutenção de Equipamentos</td><td>Betoneira</td><td>0,00</td><td>200,00</td></tr>
+                    <tr><td>202411</td><td>01/11/2024</td><td>Despesas</td><td>Manutenção de Equipamentos</td><td>Compactador</td><td>0,00</td><td>400,00</td></tr>
+                    <tr><td>202411</td><td>01/11/2024</td><td>Compra</td><td>Máquina de meia esquad.</td><td>Pagto-</td><td>0,00</td><td>350,00</td></tr>
+                    <tr><td>202410</td><td>01/10/2024</td><td>Despesas</td><td>Material de Oficina</td><td>Graxa</td><td>0,00</td><td>24,00</td></tr>
+                    <tr><td>202412</td><td>01/12/2024</td><td>Despesas</td><td>Material de Oficina</td><td>Óleo lubrificante</td><td>0,00</td><td>60,00</td></tr>
+                    <tr><td>202412</td><td>01/12/2024</td><td>Despesas</td><td>Prolabore</td><td>Rívina</td><td>0,00</td><td>1.320,00</td></tr>
+                    <tr><td>202412</td><td>01/12/2024</td><td>Despesas</td><td>Prolabore</td><td>Victor</td><td>0,00</td><td>1.320,00</td></tr>
+                    <tr><td>202412</td><td>01/12/2024</td><td>Despesas</td><td>Telefone e Internet</td><td>Pagto-</td><td>0,00</td><td>150,00</td></tr>                 -->
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th></th> <th></th> <th></th> <th></th> <th>Soma >>></th> <th></th>  
+                        <th class="flowEntries">0,00</th> <th class="flowOutLets">0,00</th>
+                    </tr>
+                </tfoot>        
+            </table>
+        </div>
+    </main>
+
+    <script type="text/javascript" src="./index.js"></script>  
+    <script type="text/javascript" src="./sourceFunctions.js"></script> 
+    <script type="text/javascript" src="./storageFunctions.js"></script>    
+</body>
+</html>
